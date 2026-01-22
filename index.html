@@ -347,14 +347,14 @@ footer{
         <p class="par">
             We build modern, scalable, and user-friendly digital solutions.
         </p>
-        <button class="cn"><a href="https://wa.me/+254 723 093033" target="_blank">JOIN US</a></button>
+        <button class="cn"><a href="https://wa.me/+254723093033" target="_blank">JOIN US</a></button>
     </div>
 
     <div class="form">
         <h2>Login</h2>
-        <input type="email" placeholder="Email">
-        <input type="password" placeholder="Password">
-        <button class="btnn">LOGIN</button>
+        <input id="email" type="email" placeholder="Email">
+        <input id="password" type="password" placeholder="Password">
+        <button class="btnn" onclick="login()">LOGIN</button>
         <div class="icons">
             <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
             <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
@@ -430,7 +430,7 @@ footer{
 <!-- CTA -->
 <section class="cta">
     <h2>Ready to Start Your Project?</h2>
-    <a href="https://wa.me/+254 723 093033" target="_blank">Contact Us</a>
+    <a href="https://wa.me/+254723093033" target="_blank">Contact Us</a>
 </section>
 
 <footer>
@@ -441,6 +441,23 @@ footer{
 function toggleMenu(){
     const menu = document.getElementById("menu");
     menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+// UPDATED LOGIN: store email in localStorage and redirect
+function login() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if(email === "" || password === ""){
+        alert("Please enter both email and password");
+        return;
+    }
+
+    // Save email for dashboard greeting
+    localStorage.setItem("userEmail", email);
+
+    // Redirect to dashboard page
+    window.location.href = "dashboard.html";
 }
 </script>
 
