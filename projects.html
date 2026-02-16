@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Webcustom_designs</title>
+
+<!-- Ionicons -->
+<script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color:#fff;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background: rgba(0,0,0,0.7);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:26px;
+    color:#00eaff;
+}
+
+/* Menu */
+.menu ul{
+    display:flex;
+    list-style:none;
+}
+
+.menu ul li{
+    margin:0 15px;
+}
+
+.menu ul li a{
+    text-decoration:none;
+    color:#fff;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.menu ul li a:hover{
+    color:#00eaff;
+}
+
+/* Hamburger */
+.hamburger{
+    display:none;
+    font-size:32px;
+    color:#00eaff;
+    cursor:pointer;
+}
+
+/* ================= PAGE HEADER ================= */
+.page-header{
+    text-align:center;
+    padding:70px 20px 40px;
+}
+
+.page-header h1{
+    color:#00eaff;
+    font-size:36px;
+}
+
+.page-header p{
+    margin-top:10px;
+    color:#ddd;
+}
+
+/* ================= TABLE ================= */
+.table-container{
+    width:95%;
+    max-width:1200px;
+    margin:40px auto 80px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#08141d;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    border-radius:12px;
+    overflow:hidden;
+}
+
+th, td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+th{
+    background:#000;
+    color:#00eaff;
+}
+
+td ul{
+    padding-left:18px;
+}
+
+/* Package colors */
+.basic{color:#4caf50;font-weight:bold;}
+.standard{color:#ff9800;font-weight:bold;}
+.premium{color:#e91e63;font-weight:bold;}
+
+/* ================= BUTTONS ================= */
+.project-actions{
+    margin-top:10px;
+}
+
+.view-project-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 20px;
+    background:linear-gradient(135deg, #00eaff, #00bcd4);
+    border-radius:25px;
+    color:#000;
+    font-weight:bold;
+    font-size:14px;
+    text-decoration:none;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,234,255,0.4);
+    transition:all 0.3s ease;
+}
+
+.view-project-btn ion-icon{
+    font-size:18px;
+}
+
+.view-project-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,234,255,0.6);
+}
+
+.view-project-btn:active{
+    transform:scale(0.97);
+}
+
+/* ================= RESPONSIVE TABLE ================= */
+@media (max-width: 768px){
+
+    table, thead, tbody, th, tr{
+        display:block;
+    }
+
+    thead{
+        display:none;
+    }
+
+    tr{
+        background:#08141d;
+        margin-bottom:20px;
+        border-radius:12px;
+        padding:10px;
+        box-shadow:0 5px 20px rgba(0,0,0,0.6);
+    }
+
+    td{
+        display:flex;
+        justify-content:space-between;
+        gap:10px;
+        border:none;
+        border-bottom:1px solid rgba(255,255,255,0.1);
+        font-size:14px;
+    }
+
+    td::before{
+        content:attr(data-label);
+        font-weight:bold;
+        color:#00eaff;
+        width:45%;
+        flex-shrink:0;
+    }
+
+    td:last-child{
+        border-bottom:none;
+    }
+}
+
+/* ================= MOBILE NAVBAR ================= */
+@media(max-width:768px){
+
+    .navbar{
+        padding:15px 20px;
+    }
+
+    .menu{
+        display:none;
+        position:absolute;
+        top:70px;
+        left:0;
+        width:100%;
+        background:#000;
+        text-align:center;
+    }
+
+    .menu ul{
+        flex-direction:column;
+    }
+
+    .menu ul li{
+        padding:15px 0;
+        border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+
+    .hamburger{
+        display:block;
+    }
+}
+/* ================= FOOTER ================= */
+footer{
+    background:#000;
+    padding:25px;
+    text-align:center;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2 class="logo">Webcustom_designs</h2>
+
+    <div class="hamburger" onclick="toggleMenu()">
+        <ion-icon name="menu-outline"></ion-icon>
+    </div>
+
+    <div class="menu" id="menu">
+        <ul>
+            <li><a href="./index.html">HOME</a></li>
+            <li><a href="./about.html">ABOUT</a></li>
+            <li><a href="./projects.html">PROJECTS</a></li>
+            <li><a href="./services.html">SERVICES</a></li>
+            <li><a href="./team.html">TEAM</a></li>
+            <li><a href="./contact.html">CONTACT</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+    <h1>Our Successful Projects</h1>
+    <p>Check out some of our top projects completed for our clients</p>
+</div>
+
+<!-- TABLE -->
+<div class="table-container">
+<table>
+    <thead>
+        <tr>
+            <th>Project</th>
+            <th>Client</th>
+            <th>Duration</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td data-label="Project">ADEA Foundation Website</td>
+            <td data-label="Client">ADEA</td>
+            <td data-label="Duration">5 Weeks</td>
+            <td data-label="Status">Completed</td>
+            <td data-label="Action">
+                <div class="project-actions">
+                    <a href="https://adeafoundation.org/" target="_blank" class="view-project-btn">
+                        <ion-icon name="eye-outline"></ion-icon> View Project
+                    </a>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td data-label="Project">Mobile App UI/UX</td>
+            <td data-label="Client">Startup</td>
+            <td data-label="Duration">5 Weeks</td>
+            <td data-label="Status">Completed</td>
+            <td data-label="Action">
+                <div class="project-actions">
+                    <a href="https://talknow2025.netlify.app/" target="_blank" class="view-project-btn">
+                        <ion-icon name="eye-outline"></ion-icon> View Project
+                    </a>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td data-label="Project">School Portal System</td>
+            <td data-label="Client">Local School</td>
+            <td data-label="Duration">6 Weeks</td>
+            <td data-label="Status">Completed</td>
+            <td data-label="Action">
+                <div class="project-actions">
+                    <a href="#" class="view-project-btn" onclick="comingSoon(); return false;">
+                        <ion-icon name="eye-outline"></ion-icon> View Project
+                    </a>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td data-label="Project">E-Commerce Shop</td>
+            <td data-label="Client">Retail Client</td>
+            <td data-label="Duration">4 Weeks</td>
+            <td data-label="Status">Completed</td>
+            <td data-label="Action">
+                <div class="project-actions">
+                    <a href="#" class="view-project-btn" onclick="comingSoon(); return false;">
+                        <ion-icon name="eye-outline"></ion-icon> View Project
+                    </a>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td data-label="Project">Portfolio Website</td>
+            <td data-label="Client">Individual</td>
+            <td data-label="Duration">2 Weeks</td>
+            <td data-label="Status">Completed</td>
+            <td data-label="Action">
+                <div class="project-actions">
+                    <a href="#" class="view-project-btn" onclick="comingSoon(); return false;">
+                        <ion-icon name="eye-outline"></ion-icon> View Project
+                    </a>
+                </div>
+            </td>
+        </tr>
+
+        
+    </tbody>
+</table>
+</div>
+<footer>
+    © 2026 Webcustom_designs
+</footer>
+<script>
+function toggleMenu(){
+    const menu = document.getElementById("menu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+function comingSoon(){
+    alert("🚧 Project link coming soon. Please check back later!");
+}
+</script>
+
+</body>
+</html>

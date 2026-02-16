@@ -21,13 +21,13 @@ body{
     color:#fff;
 }
 
-/* NAVBAR */
+/* ================= NAVBAR ================= */
 .navbar{
     display:flex;
     justify-content:space-between;
     align-items:center;
     padding:20px 50px;
-    background: rgba(0,0,0,0.6);
+    background: rgba(0,0,0,0.7);
     position:sticky;
     top:0;
     z-index:1000;
@@ -51,7 +51,7 @@ body{
     text-decoration:none;
     color:#fff;
     font-weight:bold;
-    transition:0.3s;
+    transition:.3s;
 }
 
 .menu ul li a:hover{
@@ -60,115 +60,150 @@ body{
 
 .hamburger{
     display:none;
-    font-size:30px;
+    font-size:32px;
+    color:#00eaff;
     cursor:pointer;
 }
 
-/* WELCOME */
+/* ================= WELCOME ================= */
 .welcome-section{
     text-align:center;
-    padding:80px 20px;
+    padding:70px 20px 40px;
 }
 
 .welcome-section h1{
+    color:#00eaff;
     font-size:36px;
-    color:#00eaff;
-    margin-bottom:15px;
-}
-
-.welcome-section p{
-    font-size:18px;
-    margin-bottom:30px;
-}
-
-/* LOGOUT BUTTON */
-.logout-btn{
-    padding:10px 20px;
-    font-size:16px;
-    border:none;
-    border-radius:5px;
-    background:#00eaff;
-    color:#000;
-    cursor:pointer;
-}
-
-/* PROJECTS SECTION */
-.projects{
-    padding:50px;
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:30px;
-}
-
-.project-card{
-    background:rgba(0,0,0,0.6);
-    border-radius:12px;
-    padding:20px;
-    text-align:center;
-    transition:.3s;
-}
-
-.project-card:hover{
-    transform:translateY(-8px);
-}
-
-.project-card h3{
-    color:#00eaff;
     margin-bottom:10px;
 }
 
-.project-card p{
-    font-size:16px;
-    margin-bottom:15px;
+.welcome-section p{
+    color:#ddd;
+    font-size:18px;
 }
 
-.project-card button a{
-    padding:10px 15px;
-    margin:5px;
+/* ================= TABLE ================= */
+.table-container{
+    width:95%;
+    max-width:1200px;
+    margin:30px auto 80px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#08141d;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+th, td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+th{
+    background:#000;
+    color:#00eaff;
+}
+
+td ul{
+    padding-left:18px;
+    margin:0;
+}
+
+/* Package colors */
+.basic{color:#4caf50;font-weight:bold;}
+.standard{color:#ff9800;font-weight:bold;}
+.premium{color:#e91e63;font-weight:bold;}
+
+.pay-btn{
+    padding:8px 14px;
     border:none;
     border-radius:5px;
     background:#00eaff;
     color:#000;
-    cursor:pointer;
     font-weight:bold;
-}
-
-/* CONTACT SECTION */
-.contact{
-    padding:50px;
-    text-align:center;
-}
-
-.contact button{
-    padding:12px 25px;
-    border:none;
-    border-radius:5px;
-    background:#00eaff;
-    color:#000;
     cursor:pointer;
-    font-size:16px;
 }
 
-/* RESPONSIVE */
+/* ================= RESPONSIVE TABLE ================= */
 @media(max-width:768px){
+    table, thead, tbody, th, tr{
+        display:block;
+    }
+
+    thead{
+        display:none;
+    }
+
+    tr{
+        background:#08141d;
+        margin-bottom:20px;
+        padding:10px;
+        border-radius:12px;
+        box-shadow:0 5px 20px rgba(0,0,0,0.6);
+    }
+
+    td{
+        display:flex;
+        justify-content:space-between;
+        gap:10px;
+        border:none;
+        border-bottom:1px solid rgba(255,255,255,0.1);
+        font-size:14px;
+    }
+
+    td::before{
+        content:attr(data-label);
+        color:#00eaff;
+        font-weight:bold;
+        width:45%;
+        flex-shrink:0;
+    }
+
+    td:last-child{
+        border-bottom:none;
+    }
+}
+
+/* ================= MOBILE NAVBAR ================= */
+@media(max-width:768px){
+    .navbar{
+        padding:15px 20px;
+    }
+
     .menu{
         display:none;
         position:absolute;
         top:70px;
-        right:0;
-        background:#000;
+        left:0;
         width:100%;
+        background:#000;
         text-align:center;
     }
+
     .menu ul{
         flex-direction:column;
     }
+
     .menu ul li{
         padding:15px 0;
+        border-bottom:1px solid rgba(255,255,255,0.1);
     }
+
     .hamburger{
         display:block;
     }
+}
+/* ================= FOOTER ================= */
+footer{
+    background:#000;
+    padding:25px;
+    text-align:center;
+    font-size:14px;
 }
 </style>
 </head>
@@ -178,14 +213,15 @@ body{
 <!-- NAVBAR -->
 <div class="navbar">
     <h2 class="logo">Webcustom_designs</h2>
+
     <div class="hamburger" onclick="toggleMenu()">
         <ion-icon name="menu-outline"></ion-icon>
     </div>
+
     <div class="menu" id="menu">
         <ul>
             <li><a href="#">Dashboard</a></li>
-            <li><a href="#">Projects</a></li>
-            <li><a href="#">Contact</a></li>
+            <li><a href="./projects.html">Projects</a></li>
             <li><a href="#" onclick="logout()">Logout</a></li>
         </ul>
     </div>
@@ -194,50 +230,69 @@ body{
 <!-- WELCOME -->
 <div class="welcome-section">
     <h1 id="welcome">Welcome!</h1>
-    <p>Choose your project and complete payment below.</p>
-    <button class="logout-btn" onclick="logout()">Logout</button>
+    <p>Select a package and proceed to payment</p>
 </div>
 
-<!-- PROJECTS -->
-<section class="projects">
-    <div class="project-card">
-        <h3>Website Design</h3>
-        <p>Price: $150</p>
-        <button onclick="pay('Website Design', 150)">Pay with Mpesa</button>
-        <button onclick="pay('Website Design', 150)">Pay with PayPal</button>
-    </div>
-    <div class="project-card">
-        <h3>Mobile App</h3>
-        <p>Price: $300</p>
-        <button onclick="pay('Mobile App', 300)"><a href="https://www.google.com/search?q=mpesa+services&oq=mpesa+ser&gs_lcrp=EgZjaHJvbWUqBwgBEAAYgAQyBggAEEUYOTIHCAEQABiABDIHCAIQABiABDIHCAMQABiABDIHCAQQABiABDIHCAUQABiABDIHCAYQABiABDIHCAcQABiABDIHCAgQABiABDIHCAkQABiABNIBCDczMjZqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8">Pay with Mpesa</a></button>
-        <button onclick="pay('Mobile App', 300)">Pay with PayPal</button>
-    </div>
-    <div class="project-card">
-        <h3>UI/UX Design</h3>
-        <p>Price: $100</p>
-        <button onclick="pay('UI/UX Design', 100)">Pay with Mpesa</button>
-        <button onclick="pay('UI/UX Design', 100)">Pay with PayPal</button>
-    </div>
-</section>
+<!-- TABLE -->
+<div class="table-container">
+<table>
+    <thead>
+        <tr>
+            <th>Package</th>
+            <th>Website Type</th>
+            <th>Duration</th>
+            <th>Price (KES)</th>
+            <th>Action</th>
+        </tr>
+    </thead>
 
-<!-- CONTACT -->
-<section class="contact">
-    <h2>Need Assistance?</h2>
-    <button onclick="contactUs()">Contact Us</button>
-</section>
+    <tbody>
+        <tr>
+            <td data-label="Package" class="basic">Basic</td>
+            <td data-label="Website Type">Personal / Small Business</td>
+            <td data-label="Duration">3 – 5 Days</td>
+            <td data-label="Price">10,000</td>
+            <td data-label="Action">
+                <button class="pay-btn" onclick="pay('Basic',10000)">Pay</button>
+            </td>
+        </tr>
 
+        <tr>
+            <td data-label="Package" class="standard">Standard</td>
+            <td data-label="Website Type">Business / School</td>
+            <td data-label="Duration">5 – 7 Days</td>
+            <td data-label="Price">20,000</td>
+            <td data-label="Action">
+                <button class="pay-btn" onclick="pay('Standard',20000)">Pay</button>
+            </td>
+        </tr>
+
+        <tr>
+            <td data-label="Package" class="premium">Premium</td>
+            <td data-label="Website Type">E-commerce / System</td>
+            <td data-label="Duration">7 – 14 Days</td>
+            <td data-label="Price">40,000+</td>
+            <td data-label="Action">
+                <button class="pay-btn" onclick="pay('Premium',40000)">Pay</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+<footer>
+    © 2026 Webcustom_designs
+</footer>
 <script>
 function toggleMenu(){
     const menu = document.getElementById("menu");
     menu.style.display = menu.style.display === "block" ? "none" : "block";
 }
 
-// Get user email from localStorage
+// Load user
 const userEmail = localStorage.getItem("userEmail");
 if(userEmail){
     document.getElementById("welcome").innerText = `Welcome, ${userEmail}!`;
-} else {
-    // Redirect to login if no email found
+}else{
     window.location.href = "index.html";
 }
 
@@ -247,14 +302,9 @@ function logout(){
     window.location.href = "index.html";
 }
 
-// Simulate payment
-function pay(project, price){
-    alert(`You selected "${project}" with price $${price}.\nChoose your payment method in real system.`);
-}
-
-// Contact button
-function contactUs(){
-    window.location.href = "https://wa.me/+254723093033";
+// Payment placeholder
+function pay(pkg, price){
+    alert(`You selected ${pkg} package (KES ${price}).\nPayment integration coming soon.`);
 }
 </script>
 
